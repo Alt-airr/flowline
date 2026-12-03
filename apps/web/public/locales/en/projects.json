@@ -1,0 +1,10 @@
+{
+  "title": "Projects",
+  "subtitle": "Every board you can open.",
+  "create": "New project",
+  "emptyTitle": "No projects yet",
+  "emptyBody": "Create the first project to start a board.",
+  "cardKey": "Key",
+  "openBoard": "Open board",
+  "count": "{count} projects"
+}

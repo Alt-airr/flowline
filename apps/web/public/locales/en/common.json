@@ -1,0 +1,11 @@
+{
+  "appName": "Flowline",
+  "actions.create": "Create",
+  "actions.cancel": "Cancel",
+  "actions.save": "Save",
+  "actions.delete": "Delete",
+  "actions.retry": "Try again",
+  "state.loading": "Loading…",
+  "state.errorTitle": "Something went wrong",
+  "state.errorBody": "The request did not complete. Check the connection and try again."
+}

@@ -1,0 +1,11 @@
+{
+  "appName": "Flowline",
+  "actions.create": "Создать",
+  "actions.cancel": "Отмена",
+  "actions.save": "Сохранить",
+  "actions.delete": "Удалить",
+  "actions.retry": "Повторить",
+  "state.loading": "Загрузка…",
+  "state.errorTitle": "Что-то пошло не так",
+  "state.errorBody": "Запрос не выполнен. Проверьте соединение и попробуйте ещё раз."
+}

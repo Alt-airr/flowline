@@ -1,0 +1,28 @@
+{
+  "name": "flowline",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Open-source, self-hosted task board. Next.js front end, FastAPI back end.",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@8.11.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json,yaml,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,md,json,yaml,yml}\"",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "contracts:generate": "pnpm contracts:dump && openapi-typescript packages/contracts/openapi.json -o packages/contracts/src/schema.d.ts",
+    "contracts:dump": "apps/api/.venv/bin/python apps/api/scripts/dump_openapi.py packages/contracts/openapi.json"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.4.4",
+    "prettier": "^3.3.3",
+    "turbo": "^2.3.3"
+  }
+}
