@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/components';
-import type { IProjectDTO } from '@/models/project.model';
+import type { TProject } from '@/models/project.model';
 
 import {
   StyledAccent,
@@ -14,7 +14,7 @@ import {
 } from './ProjectCardStyle';
 
 export interface IProjectCardProps {
-  project: IProjectDTO;
+  project: TProject;
   openLabel: string;
   onOpen: (projectId: string) => void;
 }

@@ -3,7 +3,7 @@
 Open-source, self-hosted task board. Projects, columns, cards — running on your
 own machine, with your data in your own PostgreSQL.
 
-Front end and back end are separate services: a Next.js application and a
+Front-end and back-end are separate services: a Next.js application and a
 FastAPI service that share nothing but a generated OpenAPI contract.
 
 ## Stack
@@ -64,14 +64,16 @@ Each side documents its own conventions: [apps/api/README.md](apps/api/README.md
 
 ## Contract
 
-The front end never hand-writes a response type. After changing an endpoint:
+Response types come from `@flowline/contracts`, generated from the schema.
+After changing an endpoint:
 
 ```bash
 make contracts
 ```
 
 This dumps the schema from the application (no server needed) and regenerates
-`packages/contracts/src/schema.d.ts`.
+`packages/contracts/src/schema.d.ts`. CI runs the same command and fails if the
+committed schema no longer matches the code.
 
 ## Status
 

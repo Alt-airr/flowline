@@ -165,13 +165,7 @@ export interface components {
              */
             updated_at: string;
         };
-        /**
-         * ProjectUpdate
-         * @description Every field optional — this is a PATCH payload.
-         *
-         *     ``model_fields_set`` distinguishes "omitted" from "explicitly set to null",
-         *     which is what lets a client clear a description.
-         */
+        /** ProjectUpdate */
         ProjectUpdate: {
             /** Name */
             name?: string | null;

@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { ProjectsAPI } from '@/api/projects.api';
 import { QUERY_STALE_TIME_MS } from '@/constants';
-import type { ICreateProjectDTO } from '@/models/project.model';
+import type { TProjectCreate } from '@/models/project.model';
 import type { IPageParams } from '@/types';
 
 export const projectKeys = {
@@ -33,7 +33,7 @@ export const useCreateProjectMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (payload: ICreateProjectDTO) => ProjectsAPI.createProject(payload),
+    mutationFn: (payload: TProjectCreate) => ProjectsAPI.createProject(payload),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: projectKeys.lists() }),
   });
 };

@@ -2,7 +2,7 @@
   "name": "flowline",
   "private": true,
   "version": "0.1.0",
-  "description": "Open-source, self-hosted task board. Next.js front end, FastAPI back end.",
+  "description": "Open-source, self-hosted task board. Next.js front-end, FastAPI back-end.",
   "license": "Apache-2.0",
   "packageManager": "pnpm@8.11.0",
   "engines": {

@@ -1,25 +1,6 @@
-export interface IProjectDTO {
-  id: string;
-  key: string;
-  name: string;
-  description: string | null;
-  color: string;
-  created_at: string;
-  updated_at: string;
-}
+import type { TProject, TProjectCreate, TProjectPage, TProjectUpdate } from '@flowline/contracts';
 
-export interface ICreateProjectDTO {
-  key: string;
-  name: string;
-  description?: string | null;
-  color?: string;
-}
-
-export interface IUpdateProjectDTO {
-  name?: string;
-  description?: string | null;
-  color?: string;
-}
+export type { TProject, TProjectCreate, TProjectPage, TProjectUpdate };
 
 export const staticProjectEndpoints = {
   PROJECTS: '/projects',

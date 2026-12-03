@@ -1,23 +1,28 @@
 import { getProjectEndpoints, staticProjectEndpoints } from '@/models/project.model';
-import type { ICreateProjectDTO, IProjectDTO, IUpdateProjectDTO } from '@/models/project.model';
-import type { IPage, IPageParams } from '@/types';
+import type {
+  TProject,
+  TProjectCreate,
+  TProjectPage,
+  TProjectUpdate,
+} from '@/models/project.model';
+import type { IPageParams } from '@/types';
 import { http } from '@/utils';
 
 export class ProjectsAPI {
-  static getProjects({ limit, offset }: IPageParams = {}): Promise<IPage<IProjectDTO>> {
-    return http<IPage<IProjectDTO>>(staticProjectEndpoints.PROJECTS, { query: { limit, offset } });
+  static getProjects({ limit, offset }: IPageParams = {}): Promise<TProjectPage> {
+    return http<TProjectPage>(staticProjectEndpoints.PROJECTS, { query: { limit, offset } });
   }
 
-  static getProject(projectId: string): Promise<IProjectDTO> {
-    return http<IProjectDTO>(getProjectEndpoints({ projectId }).PROJECT);
+  static getProject(projectId: string): Promise<TProject> {
+    return http<TProject>(getProjectEndpoints({ projectId }).PROJECT);
   }
 
-  static createProject(payload: ICreateProjectDTO): Promise<IProjectDTO> {
-    return http<IProjectDTO>(staticProjectEndpoints.PROJECTS, { method: 'POST', body: payload });
+  static createProject(payload: TProjectCreate): Promise<TProject> {
+    return http<TProject>(staticProjectEndpoints.PROJECTS, { method: 'POST', body: payload });
   }
 
-  static updateProject(projectId: string, payload: IUpdateProjectDTO): Promise<IProjectDTO> {
-    return http<IProjectDTO>(getProjectEndpoints({ projectId }).PROJECT, {
+  static updateProject(projectId: string, payload: TProjectUpdate): Promise<TProject> {
+    return http<TProject>(getProjectEndpoints({ projectId }).PROJECT, {
       method: 'PATCH',
       body: payload,
     });

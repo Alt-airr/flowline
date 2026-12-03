@@ -86,6 +86,38 @@ jobs:
       - name: Tests
         run: pytest --cov --cov-report=term-missing
 
+  contracts:
+    name: Contract is current
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 8
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - run: pnpm install --frozen-lockfile
+      - run: pip install -e ".[dev]"
+        working-directory: apps/api
+
+      - name: Regenerate from the code
+        run: |
+          python apps/api/scripts/dump_openapi.py packages/contracts/openapi.json
+          pnpm exec openapi-typescript packages/contracts/openapi.json -o packages/contracts/src/schema.d.ts
+
+      - name: Committed contract matches the code
+        run: git diff --exit-code -- packages/contracts
+
   docker:
     name: Docker images build
     runs-on: ubuntu-latest

@@ -6,6 +6,7 @@ export default createJestConfig({
   testEnvironment: 'jest-environment-jsdom',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   moduleNameMapper: {
+    '^@flowline/contracts$': '<rootDir>/../../packages/contracts/src/index.ts',
     '^@/components$': '<rootDir>/shared/components',
     '^@/components/(.*)$': '<rootDir>/shared/components/$1',
     '^@/constants$': '<rootDir>/shared/constants',

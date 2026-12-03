@@ -1,6 +1,6 @@
 # Flowline API
 
-FastAPI back end for Flowline. Async SQLAlchemy 2.0 over PostgreSQL, Alembic
+FastAPI back-end for Flowline. Async SQLAlchemy 2.0 over PostgreSQL, Alembic
 migrations, structured logging.
 
 ## Layout

@@ -13,6 +13,7 @@
     "test:watch": "jest --watch"
   },
   "dependencies": {
+    "@flowline/contracts": "workspace:*",
     "@reduxjs/toolkit": "^2.3.0",
     "@tanstack/react-query": "^5.62.0",
     "next": "^15.1.0",

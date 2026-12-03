@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import type { IProjectDTO } from '@/models/project.model';
+import type { TProject } from '@/models/project.model';
 import { renderWithProviders } from '@/testing/renderWithProviders';
 
 import ProjectsContainer from './ProjectsContainer';
@@ -12,7 +12,7 @@ jest.mock('next/navigation', () => ({
   useRouter: () => ({ push: pushMock }),
 }));
 
-const PROJECT: IProjectDTO = {
+const PROJECT: TProject = {
   id: '6f1b2d3c-0000-4000-8000-000000000001',
   key: 'FLOW',
   name: 'Flowline',
@@ -31,7 +31,7 @@ const mockFetch = (body: unknown, status = 200) => {
   }) as unknown as typeof fetch;
 };
 
-const page = (items: IProjectDTO[]) => ({
+const page = (items: TProject[]) => ({
   items,
   total: items.length,
   limit: 50,

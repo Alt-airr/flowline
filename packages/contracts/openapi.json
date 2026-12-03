@@ -824,8 +824,7 @@
           }
         },
         "type": "object",
-        "title": "ProjectUpdate",
-        "description": "Every field optional — this is a PATCH payload.\n\n``model_fields_set`` distinguishes \"omitted\" from \"explicitly set to null\",\nwhich is what lets a client clear a description."
+        "title": "ProjectUpdate"
       }
     }
   }

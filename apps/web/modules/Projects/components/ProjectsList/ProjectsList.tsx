@@ -1,13 +1,13 @@
 'use client';
 
-import type { IProjectDTO } from '@/models/project.model';
+import type { TProject } from '@/models/project.model';
 import type { TProjectsViewMode } from '@/modules/Projects/feature';
 
 import ProjectCard from '../ProjectCard/ProjectCard';
 import { StyledList } from './ProjectsListStyle';
 
 export interface IProjectsListProps {
-  projects: IProjectDTO[];
+  projects: TProject[];
   viewMode: TProjectsViewMode;
   openLabel: string;
   onOpen: (projectId: string) => void;
